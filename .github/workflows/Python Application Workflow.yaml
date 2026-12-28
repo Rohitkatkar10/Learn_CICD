@@ -3,13 +3,13 @@ run-name: 'Running workflow for: ${{github.workflow}}'
 
 on:
   workflow_dispatch:
-  # push:
-    # branches:
-      # - github_actions
+  push:
+    branches:
+      - github_actions
       # - 'feature-*'
-  # pull_request:
-    # branches:
-      # - main # when PR raised to merge in main branch
+  pull_request:
+    branches:
+      - main # when PR raised to merge in main branch
   
 
 
@@ -31,5 +31,11 @@ jobs:
             python -m pip install --upgrade pip
             pip install -r requirements.txt 
         - name: Run Unit Tests 
-          run: pytest -v test/
-   
+          run: |
+            mkdir reports/
+            pytest -junitxml=reports/unit-test-results.xm --cov=src --cov-report=xml --cov-report=term-missing  -v test/
+        - name: Upload Code Coverage Reports 
+          uses: actions/upload-artifact@v7
+          with:
+            name: unit-test-report
+            path: reports/
