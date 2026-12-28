@@ -2,13 +2,13 @@ name: Python Application Workflow
 run-name: 'Running workflow for: ${{github.workflow}}'
 
 on:
-  push:
-    branches:
-      - github_actions
-      # - 'feature-*'
-  pull_request:
-    branches:
-      - main # when PR raised to merge in main branch
+  # push:
+    # branches:
+      # - github_actions
+      - 'feature-*'
+  # pull_request:
+    # branches:
+      # - main # when PR raised to merge in main branch
   workflow_dispatch:
 
 
