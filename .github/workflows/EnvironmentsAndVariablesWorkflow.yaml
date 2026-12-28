@@ -2,9 +2,9 @@ name: Environments and Variable workflow
 run-name: 'Running workflow for: ${{github.workflow}}'
 
 on:
-  push:
-    branches:
-      - github_actions
+  #push:
+    #branches:
+     # - github_actions
       # - 'feature-*'
   pull_request:
     branches:
