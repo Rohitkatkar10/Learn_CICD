@@ -11,6 +11,22 @@ on:
       - main # when PR raised to merge in main branch
   workflow_dispatch:
 
-      
-  
-          
+
+jobs:
+    unit-tests:
+      name: Running Unit Tests
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout Code
+          uses: actions/checkout@v7
+        - name: Setup Python
+          uses: actions/setup-python@v7.1.0
+          with:
+            python-version: '3.13'
+        - name: Install Dependecies
+          run: |
+            python -m pip install --upgrade pip
+            pip install -r requirements.txt 
+        - name: Run Unit Tests 
+          run: pytest -v tests/
+   
