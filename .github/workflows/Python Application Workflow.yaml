@@ -5,7 +5,7 @@ on:
   # push:
     # branches:
       # - github_actions
-      - 'feature-*'
+      # - 'feature-*'
   # pull_request:
     # branches:
       # - main # when PR raised to merge in main branch
