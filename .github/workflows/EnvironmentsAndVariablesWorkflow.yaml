@@ -60,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: DEVELOPMENT
-    if: github.ref == 'refs/heads/github_actions'
+    if: github.ref == 'refs/heads/github_actions' # This is job level condition
     steps:
       - name: Referring Development Env specific Env Vars
         run: |
