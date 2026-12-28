@@ -33,7 +33,7 @@ jobs:
         - name: Run Unit Tests 
           run: |
             mkdir reports/
-            pytest -junitxml=reports/unit-test-results.xm --cov=src --cov-report=xml --cov-report=term-missing  -v test/
+            pytest --junitxml=reports/unit-test-results.xm --cov=src --cov-report=xml --cov-report=term-missing  -v test/
         - name: Upload Code Coverage Reports 
           uses: actions/upload-artifact@v7
           with:
