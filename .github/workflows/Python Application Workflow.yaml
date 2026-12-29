@@ -39,3 +39,30 @@ jobs:
           with:
             name: unit-test-report
             path: reports/
+            
+    codeql:
+      name: CodeQL Security Scan
+      runs-on: ubuntu-latest
+     
+      permissions:
+        contents: read
+        actions: read
+        security-scan: write # to write scan result to github security tab 
+        
+      strategy:
+        matrix:
+          language: ['python']
+      
+      steps:
+        - name: Checkout Code
+          uses: actions/checkout@v7
+        - name: Initialize CodeQL 
+          uses: github/codeql-action/init@v1
+          with:
+            language: ${{ matrix.language }} 
+        - name: Perform CodeQL Analysis 
+          uses: github/codeql-action/analyze@v1.1
+          with:
+            category: "security"
+            
+     
