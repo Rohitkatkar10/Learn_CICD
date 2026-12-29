@@ -47,7 +47,7 @@ jobs:
       permissions:
         contents: read
         actions: read
-        security-scan: write # to write scan result to github security tab 
+        security-events: write # to write scan result to github security tab 
         
       strategy:
         matrix:
