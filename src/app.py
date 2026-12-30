@@ -13,12 +13,12 @@ def health_check():
     return jsonify({"status": "healthy"}), 200
     
 @app.route("/health_pro", methods=["GET"])
-def health_check():
+def health_pro_check():
     return jsonify({"status": "Pro endpoint is healthy"}), 200
     
 
 @app.route("/health_pro_max", methods=["GET"])
-def health_check():
+def health_pro_max_check():
     return jsonify({"status": "Pro max endpint is healthy"}), 200
 
 @app.route("/tasks", methods=["GET"])
