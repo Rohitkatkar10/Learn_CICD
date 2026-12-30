@@ -209,9 +209,9 @@ jobs:
             password: ${{ secrets.GITHUB_TOKEN }} #Automatically created by github 
             
         - name: Tag Image 
-          run: docker image tag cicd_flask_app:${{ needs.build-image.outputs.image-tags }} ghcr.io/${{ github.repository_owner }}/cicd_flask_app:${{ needs.build-image.outputs.image-tags }}
+          run: docker image tag cicd_flask_app:${{ needs.build-image.outputs.image-tags }} ghcr.io/rohitkatkar10/cicd_flask_app:${{ needs.build-image.outputs.image-tags }}
           
         - name: Publish Image 
-          run: docker push ghcr.io/${{ github.repository_owner }}/cicd_flask_app:${{ needs.build-image.outputs.image-tags }}
+          run: docker push ghcr.io/rohitkatkar10/cicd_flask_app:${{ needs.build-image.outputs.image-tags }}
             
           
