@@ -28,14 +28,14 @@ class FlaskApiTests(unittest.TestCase):
         self.assertEqual(response.get_json(), {"status": "healthy"})
     
     def test_health_check(self):
-        response = self.client.get("/health")
+        response = self.client.get("/health_pro")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.get_json(), {"status": "healthy"})
+        self.assertEqual(response.get_json(), {"status": "Pro endpint is healthy"})
     
     def test_health_check(self):
-        response = self.client.get("/health")
+        response = self.client.get("/health_pro_max")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.get_json(), {"status": "healthy"})
+        self.assertEqual(response.get_json(), {"status": "Pro max endpint is healthy"})
 
     def test_get_tasks(self):
         response = self.client.get("/tasks")
