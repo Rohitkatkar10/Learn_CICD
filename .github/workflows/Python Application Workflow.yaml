@@ -89,6 +89,6 @@ jobs:
              -Dsonar.python.version=3.15
                 
         - name: SonarQube Quality Gate Checkout
-          uses: SonarSource/sonarqube-quality-gate-action@1
+          uses: SonarSource/sonarqube-quality-gate-action@master
           env:
             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
