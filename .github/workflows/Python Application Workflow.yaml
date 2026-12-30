@@ -85,7 +85,7 @@ jobs:
             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           with:
             args: >
-             -Dproject.settings=.github/workflows/sonar-project.properties
+             -Dproject.settings=.github/sonar-project.properties
              -Dsonar.python.version=3.15
                 
      
