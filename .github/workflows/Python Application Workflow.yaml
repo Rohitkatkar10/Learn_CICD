@@ -124,6 +124,8 @@ jobs:
           
         - name: Setup Docker Buildx
           uses: docker/setup-buildx-action@v4
+          # with: 
+            # driver: docker   
           
         - name: Generate Image Tag 
           id: vars
@@ -186,9 +188,9 @@ jobs:
       name: Publish to GitHub Container Registry
       runs-on: ubuntu-latest
       needs: build-image
-      permissions:
-        contents: read 
-        packages: write 
+      # permissions:
+        # contents: read 
+        # packages: write 
       steps:
         - name: Download Image Artifacts
           uses: actions/download-artifact@v7
@@ -207,9 +209,9 @@ jobs:
             password: ${{ secrets.GITHUB_TOKEN }} #Automatically created by github 
             
         - name: Tag Image 
-          run: docker image tag cicd_flask_app:${{ needs.build-image.outputs.image-tags }} ${{ github.repository_owner }}/cicd_flask_app:${{ needs.build-image.outputs.image-tags }}
+          run: docker image tag cicd_flask_app:${{ needs.build-image.outputs.image-tags }} ghcr.io/${{ github.repository_owner }}/cicd_flask_app:${{ needs.build-image.outputs.image-tags }}
           
         - name: Publish Image 
-          run: docker push ${{ github.repository_owner }}/cicd_flask_app:${{ needs.build-image.outputs.image-tags }}
+          run: docker push ghcr.io/${{ github.repository_owner }}/cicd_flask_app:${{ needs.build-image.outputs.image-tags }}
             
           
