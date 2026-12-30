@@ -132,8 +132,8 @@ jobs:
             tags: cicd_flask_app:${{ steps.vars.outputs.IMAGE_TAG }}
             load: true 
             
-        # - name: Save Docker Image
-          # run: docker save cicd_flask_app:${{ steps.vars.outputs.IMAGE_TAG }} -o cicd_flask_app.tar
+        - name: Save Docker Image
+          run: docker save cicd_flask_app:${{ steps.vars.outputs.IMAGE_TAG }} -o cicd_flask_app.tar
           
         # - name: Upload Docker Image Artifacts
         # uses: actions/upload-artifact@v7
