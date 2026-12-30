@@ -120,14 +120,17 @@ jobs:
             IMAGE_TAG="${{ github.run_id }}-${GITHUB_SHA::7}"
             echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_OUTPUT
             
-        # - name: Build Image (No Push)
-          # uses: docker/build-push-action@v7
-          # with: 
-            # context: .
-            # file: Dockerfile 
-            # push: false
-            # tags: cicd_flask_app:${{ steps.vars.outputs.IMAGE_TAG }}
-            # load: true 
+        - name: Get current directory
+          run: ls 
+            
+        - name: Build Image (No Push)
+          uses: docker/build-push-action@v7
+          with: 
+            context: .
+            file: Dockerfile 
+            push: false
+            tags: cicd_flask_app:${{ steps.vars.outputs.IMAGE_TAG }}
+            load: true 
             
         # - name: Save Docker Image
           # run: docker save cicd_flask_app:${{ steps.vars.outputs.IMAGE_TAG }} -o cicd_flask_app.tar
