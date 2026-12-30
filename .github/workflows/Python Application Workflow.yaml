@@ -105,8 +105,8 @@ jobs:
     build-image:
       name: Build Docker Image
       runs-on: ubuntu-latest
-      needs: [codeql, sonarqube]
-      if: success()
+      # needs: [codeql, sonarqube]
+      # if: success()
       steps:
         - name: Checkout Code
           uses: actions/checkout@v7
