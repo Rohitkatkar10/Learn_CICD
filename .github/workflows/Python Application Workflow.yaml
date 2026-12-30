@@ -1,4 +1,4 @@
-name: Python Application Workflow
+name: Python CI Workflow
 run-name: 'Running workflow for: ${{github.workflow}}'
 
 on:
