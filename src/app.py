@@ -19,7 +19,7 @@ def health_pro_check():
 
 @app.route("/health_pro_max", methods=["GET"])
 def health_pro_max_check():
-    return jsonify({"status": "Pro max endpint is healthy"}), 200
+    return jsonify({"status": "Pro max endpoint is healthy"}), 200
 
 @app.route("/tasks", methods=["GET"])
 def get_tasks():
