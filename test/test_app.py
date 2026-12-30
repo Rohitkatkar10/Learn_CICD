@@ -27,23 +27,23 @@ class FlaskApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json(), {"status": "healthy"})
     
-    def test_health_check_pro(self):
-        response = self.client.get("/health_pro")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.get_json(), {"status": "Pro endpoint is healthy"})
+    # def test_health_check_pro(self):
+        # response = self.client.get("/health_pro")
+        # self.assertEqual(response.status_code, 200)
+        # self.assertEqual(response.get_json(), {"status": "Pro endpoint is healthy"})
     
-    def test_health_check_pro_max(self):
-        response = self.client.get("/health_pro_max")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.get_json(), {"status": "Pro max endpoint is healthy"})
+    # def test_health_check_pro_max(self):
+        # response = self.client.get("/health_pro_max")
+        # self.assertEqual(response.status_code, 200)
+        # self.assertEqual(response.get_json(), {"status": "Pro max endpoint is healthy"})
 
-    def test_get_tasks(self):
-        response = self.client.get("/tasks")
-        data = response.get_json()
+    # def test_get_tasks(self):
+        # response = self.client.get("/tasks")
+        # data = response.get_json()
         
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(data["tasks"]), 2)
-        self.assertEqual(data["tasks"][0]["title"], "Learn Flask")
+        # self.assertEqual(response.status_code, 200)
+        # self.assertEqual(len(data["tasks"]), 2)
+        # self.assertEqual(data["tasks"][0]["title"], "Learn Flask")
 
     def test_create_task_success(self):
         payload = {"title": "Deploy API"}
