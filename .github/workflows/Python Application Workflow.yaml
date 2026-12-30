@@ -79,7 +79,7 @@ jobs:
           uses: actions/download-artifact@v7
           with:
             name: unit-test-report
-            path: reports/
+            path: reports/ # at this path downloaded artifacts stored
         - name: Get current directory
           run: ls reports
         - name: Cache SonarQube packages
