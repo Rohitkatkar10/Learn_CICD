@@ -11,6 +11,15 @@ tasks = [
 @app.route("/health", methods=["GET"])
 def health_check():
     return jsonify({"status": "healthy"}), 200
+    
+@app.route("/health_pro", methods=["GET"])
+def health_check():
+    return jsonify({"status": "Pro endpoint is healthy"}), 200
+    
+
+@app.route("/health_pro_max", methods=["GET"])
+def health_check():
+    return jsonify({"status": "Pro max endpint is healthy"}), 200
 
 @app.route("/tasks", methods=["GET"])
 def get_tasks():
