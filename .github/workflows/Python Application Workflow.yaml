@@ -3,8 +3,8 @@ run-name: 'Running workflow for: ${{github.workflow}}'
 
 on:
   workflow_dispatch:
-  push:
-    branches:
+  # push:
+    # branches:
       #- github_actions
       # - 'feature-*'
   pull_request:
@@ -89,6 +89,6 @@ jobs:
              -Dsonar.python.version=3.15
                 
         - name: SonarQube Quality Gate Checkout
-          uses: SonarSource/sonarqube-quality-gate-action@2
+          uses: SonarSource/sonarqube-quality-gate-action@1.1.0
           env:
             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
