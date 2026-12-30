@@ -84,8 +84,8 @@ jobs:
           env:
             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           with:
-            args: >
-             -Dproject.settings=.github/sonar-project.properties
+            args: > # setting path of the properties file
+             -Dproject.settings=.github/sonar-project.properties 
              -Dsonar.python.version=3.15
                 
      
