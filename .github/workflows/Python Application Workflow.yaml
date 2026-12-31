@@ -15,11 +15,11 @@ on:
 
 jobs:
   ci-pipeline-job:
-    uses: Rohitkatkar10/python_oops_concept/.github/workflows/resusable_CI_pipeline.yaml@main 
+    uses: rohitkatkar10/python_oops_concept/.github/workflows/resusable_CI_pipeline.yaml@main 
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-      DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
+      DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }} # its a token
 
 
     # commenting below jobs to use reusable workflow 
