@@ -20,6 +20,9 @@ permissions:
 jobs:
   ci-pipeline-job:
     uses: Rohitkatkar10/python_oops_concept/.github/workflows/reusable_CI_pipeline.yaml@main
+    with:
+      run_unit_tests: true
+      run_sonar: true
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
