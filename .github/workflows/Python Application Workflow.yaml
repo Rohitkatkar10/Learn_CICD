@@ -3,6 +3,12 @@ run-name: 'Running workflow for: ${{github.workflow}}'
 
 on:
   workflow_dispatch:
+    inputs:
+      run_codeql:
+        description: Run Code Analysis
+        type: boolean
+        default: false
+        required: true
   # push:
     # branches:
       #- github_actions
