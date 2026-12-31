@@ -11,7 +11,11 @@ on:
     branches:
       - main # when PR raised to merge in main branch
   
-
+permissions:
+  actions: read
+  security-events: write
+  packages: read
+  contents: read
 
 jobs:
   ci-pipeline-job:
