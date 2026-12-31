@@ -14,7 +14,7 @@ on:
 permissions:
   actions: read
   security-events: write
-  packages: read
+  packages: write
   contents: read
 
 jobs:
