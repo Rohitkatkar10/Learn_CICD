@@ -15,7 +15,7 @@ on:
 
 jobs:
   ci-pipeline-job:
-    uses: rohitkatkar10/python_oops_concept/.github/workflows/resusable_CI_pipeline.yaml@main 
+    uses: Rohitkatkar10/python_oops_concept/.github/workflows/reusable_CI_pipeline.yaml@main
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
