@@ -1,0 +1,13 @@
+.git
+.github
+__pycache__
+*.pyc
+venv/
+.venv/
+.env
+coverage.xml
+unit_test_report.xml
+test/
+Dockerfile
+.dockerignore
+test_*
